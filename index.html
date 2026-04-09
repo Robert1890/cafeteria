@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toma tu cafe | Experiencia de Café</title>
+    <style>
+        :root {
+            --primario: #4e342e;
+            --secundario: #8d6e63;
+            --acento: #d4a373;
+            --claro: #fefae0;
+            --oscuro: #212121;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: var(--claro);
+            color: var(--oscuro);
+            scroll-behavior: smooth;
+        }
+
+        /* Navegación */
+        header {
+            background: var(--primario);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        /* Hero / Inicio */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .promo-tag {
+            background: #e63946;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .btn-primario { background: var(--acento); color: var(--oscuro); }
+        .btn-secundario { background: white; color: var(--primario); }
+
+        /* Secciones */
+        section { padding: 60px 10%; }
+        h2 { text-align: center; color: var(--primario); font-size: 2rem; }
+
+        /* Menú */
+        .menu-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+        .tab { padding: 10px 20px; background: #ddd; border-radius: 20px; cursor: pointer; }
+        .tab.active { background: var(--primario); color: white; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+
+        .card-body { padding: 20px; }
+
+        .personalizar { font-size: 0.8rem; margin: 10px 0; color: #666; }
+
+        /* Carrito y Formulario */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer { background: var(--oscuro); color: white; padding: 40px 10%; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+
+        @media (max-width: 768px) {
+            .checkout-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><strong>GRANOS & AROMA</strong></div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#promociones">Promos</a>
+            <a href="#carrito">Carrito</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="promo-tag">¡PROMO DE HOY: 2x1 en Cappuccino!</div>
+        <h1>Toma tu Cafe</h1>
+        <p>Disfruta de un ambiente acogedor con el mejor café de especialidad de la ciudad.</p>
+        <div>
+            <a href="#menu" class="btn btn-primario">VER MENÚ</a>
+            <a href="#carrito" class="btn btn-secundario">ORDENAR AHORA</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Nuestro Menú Especial</h2>
+        <div class="menu-tabs">
+            <span class="tab active">Cafés Calientes</span>
+            <span class="tab">Cafés Fríos</span>
+            <span class="tab">Postres</span>
+            <span class="tab">Snacks</span>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=500&q=80" alt="Latte">
+                <div class="card-body">
+                    <h3>Latte Vainilla</h3>
+                    <p>Suave café espresso con leche vaporizada y esencia de vainilla francesa.</p>
+                    <div class="personalizar">
+                        <select>
+                            <option>Leche entera</option>
+                            <option>Leche de almendras (+S/ 2)</option>
+                            <option>Sin azúcar</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold; color: var(--primario);">S/ 12.00</span>
+                        <button class="btn btn-primario" style="margin:0; padding: 5px 10px;">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80" alt="Americano">
+                <div class="card-body">
+                    <h3>Americano Clásico</h3>
+                    <p>Doble carga de espresso con agua caliente. Pureza y energía.</p>
+                    <div class="personalizar">
+                        <select>
+                            <option>Tamaño regular</option>
+                            <option>Tamaño Grande (+S/ 3)</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: bold; color: var(--primario);">S/ 8.00</span>
+                        <button class="btn btn-primario" style="margin:0; padding: 5px 10px;">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="promociones" style="background: #efebe9;">
+        <h2>Promociones e Imperdibles</h2>
+        <div class="grid">
+            <div class="card" style="border: 2px dashed var(--acento);">
+                <div class="card-body text-center">
+                    <h3 style="color: #d84315;">Combo Tarde Dulce</h3>
+                    <p>1 Americano + 1 Porción de Torta de Chocolate.</p>
+                    <p><strong>Precio especial: S/ 15.00</strong></p>
+                </div>
+            </div>
+            <div class="card" style="border: 2px dashed var(--acento);">
+                <div class="card-body text-center">
+                    <h3 style="color: #d84315;">Happy Hour (4pm - 6pm)</h3>
+                    <p>30% de descuento en todos los Tés e Infusiones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="carrito">
+        <h2>Finalizar Pedido</h2>
+        <div class="checkout-container">
+            <div class="resumen">
+                <h3>Resumen del Pedido</h3>
+                <div style="border-bottom: 1px solid #ccc; padding: 10px 0;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>1x Latte Vainilla</span>
+                        <span>S/ 12.00</span>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p>Subtotal: S/ 12.00</p>
+                    <p><strong>Total a Pagar: S/ 12.00</strong></p>
+                </div>
+            </div>
+
+            <div class="datos">
+                <h3>Datos de Entrega</h3>
+                <form>
+                    <input type="text" placeholder="Nombre completo" required>
+                    <input type="tel" placeholder="Teléfono / WhatsApp" required>
+                    
+                    <label>Tipo de servicio:</label>
+                    <select id="tipoServicio">
+                        <option value="recojo">Recojo en tienda (Gratis)</option>
+                        <option value="delivery">Delivery</option>
+                    </select>
+                    
+                    <input type="text" id="direccion" placeholder="Dirección de entrega" style="display:none;">
+                    
+                    <h3>Método de Pago</h3>
+                    <select>
+                        <option>Yape / Plin</option>
+                        <option>Tarjeta de Crédito/Débito</option>
+                        <option>Efectivo</option>
+                    </select>
+
+                    <p><small>Tiempo estimado: 15 - 25 min</small></p>
+                    <button type="button" class="btn btn-primario" style="width: 100%; margin: 0;" onclick="alert('¡Pedido confirmado! En breve nos comunicaremos contigo.')">CONFIRMAR PEDIDO</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div>
+                <h3>Ubicación</h3>
+                <p>Av. Aroma 123, Distrito Cafetero</p>
+                <p>Lima, Perú</p>
+            </div>
+            <div>
+                <h3>Horario</h3>
+                <p>Lun - Vie: 7:00 am - 9:00 pm</p>
+                <p>Sáb - Dom: 8:00 am - 10:00 pm</p>
+            </div>
+            <div>
+                <h3>Redes Sociales</h3>
+                <p><a href="#" style="color:white;">Instagram</a></p>
+                <p><a href="#" style="color:white;">Facebook</a></p>
+                <p><a href="#" style="color:white;">WhatsApp</a></p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 30px; border-top: 1px solid #444; padding-top: 20px;">
+            <p>&copy; 2024 Granos & Aroma. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica simple para mostrar/ocultar dirección
+        const tipoServicio = document.getElementById('tipoServicio');
+        const direccionInput = document.getElementById('direccion');
+
+        tipoServicio.addEventListener('change', (e) => {
+            if(e.target.value === 'delivery') {
+                direccionInput.style.display = 'block';
+            } else {
+                direccionInput.style.display = 'none';
+            }
+        });
+
+        // Simular cambio de pestañas en el menú
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
